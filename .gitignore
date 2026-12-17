@@ -1,0 +1,25 @@
+# Local runtime data, immutable original backups, logs, and staging workdirs
+backups/
+logs/
+work/
+
+# Commercial font binaries (not distributed in the public repository; keep local copy working)
+lib/payload/fonts/iranyekan/*.woff
+lib/payload/fonts/iranyekan/*.woff2
+lib/payload/fonts/iranyekan/*.ttf
+lib/payload/fonts/iranyekan/*.otf
+
+# Backup binaries, temp artifacts, and local overrides
+*.orig
+*.log
+*.tmp
+*.bak
+settings.local.json
+verify_*.js
+output.txt
+
+# OS metadata
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store

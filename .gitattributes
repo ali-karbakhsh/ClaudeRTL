@@ -1,0 +1,20 @@
+* text=auto
+
+# PowerShell 5.1 (keep UTF-8 BOM + CRLF), batch launchers, and C# engine
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.cs  text eol=crlf
+
+# Web payload, configuration, and documentation
+*.js   text eol=lf
+*.css  text eol=lf
+*.json text eol=lf
+*.md   text eol=lf
+*.txt  text eol=lf
+
+# Font binaries (preserve exact bytes without line-ending conversion)
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary

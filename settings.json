@@ -1,0 +1,16 @@
+{
+  "fontPreset": "vazirmatn",
+  "fontScale": 100,
+  "fontWeight": 400,
+  "lineHeight": 1.7,
+  "enableRtl": true,
+  "syncCoworkService": true,
+  "applyQuickEntry": false,
+  "customFontPath": "",
+  "customFontName": "",
+  "codeFontPreset": "jetbrains",
+  "customCodeFontPath": "",
+  "customCodeFontName": "",
+  "codeLigatures": true,
+  "codeFontScale": 100
+}

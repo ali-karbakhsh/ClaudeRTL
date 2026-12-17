@@ -1,0 +1,785 @@
+/* Claude Desktop Persian RTL & Customizable Typography Stylesheet
+ * Offline, CSP-safe (injected via webFrame.insertCSS), Latin & Monospace preserved.
+ * Supports runtime CSS variables injected from config.json:
+ *   --claude-rtl-font-name, --claude-rtl-font-scale, --claude-rtl-font-weight, --claude-rtl-line-height
+ */
+
+:root {
+  --claude-rtl-font-name: "Vazirmatn";
+  --claude-rtl-font-scale: 1;
+  --claude-rtl-font-weight: 400;
+  --claude-rtl-line-height: 1.7;
+  --claude-rtl-code-font-stack: "JetBrains Mono", "ClaudeRTL-CodeFa", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --claude-rtl-code-scale: 1;
+}
+
+/* Apply custom Persian font ONLY via unicode-range restricted FontFace
+ * prepended to Claude's prose & UI font variables when font-ready.
+ * Latin, ASCII digits (0-9), and Monospace stacks remain completely untouched.
+ */
+html.claude-rtl-font-ready,
+html.claude-rtl-font-ready .cds-root {
+  --font-anthropic-sans: var(--claude-rtl-font-name, "Vazirmatn"), "anthropic-sans", "anthropic-sans-roman-fallback", var(--font-sans-fallbacks);
+  --font-anthropic-sans-display: var(--claude-rtl-font-name, "Vazirmatn"), "anthropic-sans-display", var(--font-anthropic-sans);
+  --font-anthropic-serif: var(--claude-rtl-font-name, "Vazirmatn"), "anthropic-serif", "Anthropic Serif Fallback Georgia", "Anthropic Serif Fallback Times", "Anthropic Serif Fallback DejaVu", "Anthropic Serif Fallback Noto", Georgia, "Arial Hebrew", "Noto Sans Hebrew", "Anthropic Arabic Fallback", "Anthropic Hebrew Fallback", "Times New Roman", Times, var(--font-serif-scripts), serif;
+  --font-ui: var(--font-anthropic-sans);
+  --font-ui-serif: var(--font-anthropic-serif);
+  --font-claude-response: var(--font-anthropic-serif);
+  --font-user-message: var(--font-ui);
+  --font-sans-serif: var(--font-ui);
+  --font-serif: var(--font-ui-serif);
+  --cds-font-sans: var(--font-anthropic-sans, var(--cds-font-system)), var(--cds-font-system);
+  --cds-font-sans-display: var(--font-anthropic-sans-display, var(--cds-font-sans)), var(--cds-font-sans);
+  --cds-font-voice: var(--font-anthropic-serif, ui-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--claude-rtl-code-font-stack, "JetBrains Mono", "ClaudeRTL-CodeFa", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  --font-anthropic-mono: var(--claude-rtl-code-font-stack, "JetBrains Mono", "ClaudeRTL-CodeFa", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  --cds-font-mono: var(--claude-rtl-code-font-stack, "JetBrains Mono", "ClaudeRTL-CodeFa", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  --cds-font-code: var(--claude-rtl-code-font-stack, "JetBrains Mono", "ClaudeRTL-CodeFa", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+}
+
+/* Fallback font stack for elements using system/tailwind fonts directly (Chat + Claude Code + AskUserQuestion) */
+html.claude-rtl-font-ready :is(
+  .standard-markdown,
+  .progressive-markdown,
+  .font-claude-response,
+  .font-user-message,
+  .prose,
+  [data-cds="Prose"],
+  [data-cds="AssistantMessage"],
+  [data-cds="UserMessage"],
+  .cds-user-message-body,
+  .epitaxy-step-words,
+  .epitaxy-document-prose,
+  .epitaxy-user-list,
+  #standard-markdown-artifact,
+  #markdown-artifact,
+  [data-testid="user-message"],
+  [data-testid="ask-user-answers-card"],
+  [data-ask-user-input-banner],
+  [data-cds="AskUserQuestion"],
+  .ProseMirror,
+  .tiptap,
+  .epitaxy-prompt-input :is([contenteditable="true"], [data-text-editor]:not([data-read-only])),
+  textarea,
+  [data-claude-rtl-prose="1"],
+  [data-claude-rtl-dir],
+  [data-claude-rtl-mixed-br="1"],
+  [data-claude-rtl-sidebar-dir="rtl"],
+  [data-claude-rtl-header-dir="rtl"]
+):not(
+  pre, pre *, code, code *, kbd, kbd *, samp, samp *,
+  [data-not-prose], [data-not-prose] *,
+  .not-prose, .not-prose *,
+  .cm-editor, .cm-editor *,
+  .epitaxy-codeblock, .epitaxy-codeblock *,
+  [data-streamdown="code-block"], [data-streamdown="code-block"] *,
+  [data-cds="CodeBlock"], [data-cds="CodeBlock"] *,
+  [data-cds="FileDiff"], [data-cds="FileDiff"] *,
+  [class^="InlineCode-"], [class*=" InlineCode-"],
+  .cds-inline-code, .cds-inline-code *,
+  .katex, .katex *, .katex-inline, .katex-inline *, .katex-display, .katex-display *,
+  .math-inline, .math-inline *, .math-display, .math-display *, .math-pending, .math-pending *, [role="math"], [role="math"] *,
+  [data-cds="Icon"],
+  button, button *
+) {
+  font-family: var(--claude-rtl-font-name, "Vazirmatn"), var(--font-claude-response, var(--font-ui, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
+}
+
+html.claude-rtl-font-ready :is(
+  .standard-markdown,
+  .progressive-markdown,
+  .font-claude-response,
+  .prose,
+  [data-cds="Prose"],
+  .epitaxy-step-words,
+  .epitaxy-document-prose,
+  .cds-user-message-body,
+  .epitaxy-user-list,
+  #standard-markdown-artifact,
+  #markdown-artifact,
+  [data-testid="user-message"],
+  [data-cds="AskUserQuestion"],
+  [data-claude-rtl-prose="1"]
+) :is(p, h1, h2, h3, h4, h5, h6, li, dt, dd, blockquote, figcaption, td, th, caption, strong, em, b, i, bdi, a, span, div):not(
+  pre, pre *, code, code *, kbd, kbd *, samp, samp *,
+  [data-not-prose], [data-not-prose] *,
+  .not-prose, .not-prose *,
+  .cm-editor, .cm-editor *,
+  .epitaxy-codeblock, .epitaxy-codeblock *,
+  [data-streamdown="code-block"], [data-streamdown="code-block"] *,
+  [data-cds="CodeBlock"], [data-cds="CodeBlock"] *,
+  [data-cds="FileDiff"], [data-cds="FileDiff"] *,
+  [class^="InlineCode-"], [class*=" InlineCode-"],
+  .cds-inline-code, .cds-inline-code *,
+  .katex, .katex *, .katex-inline, .katex-inline *, .katex-display, .katex-display *,
+  .math-inline, .math-inline *, .math-display, .math-display *, .math-pending, .math-pending *, [role="math"], [role="math"] *,
+  [data-cds="Icon"],
+  button, button *
+) {
+  font-family: var(--claude-rtl-font-name, "Vazirmatn"), var(--font-claude-response, var(--font-ui, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
+}
+
+/* Customizable Font Scale, Weight & Line Height strictly scoped to Chat + Claude Code prose/user bubbles/composer.
+ * Excludes sidebars, Environment panels, header controls, code blocks, diffs, and terminals.
+ */
+html.claude-rtl-font-ready.claude-rtl-custom-scale :is(
+  .standard-markdown,
+  .progressive-markdown,
+  .font-claude-response,
+  #standard-markdown-artifact,
+  #markdown-artifact,
+  [data-testid="user-message"],
+  .font-user-message,
+  .ProseMirror
+):not(.epitaxy-root *, [data-not-prose], [data-not-prose] *) {
+  font-size: calc(1rem * var(--claude-rtl-font-scale, 1)) !important;
+}
+
+/* Claude Code (epitaxy / CDS) message containers & composer use --cds-font-size-prose (0.9375rem) / --_prose-size */
+html.claude-rtl-font-ready.claude-rtl-custom-scale :is(
+  [data-cds="AssistantMessage"] :is([data-cds="Prose"], .prose, .epitaxy-step-words, .cds-row-line),
+  [data-cds="Prose"],
+  .prose,
+  .epitaxy-step-words,
+  .epitaxy-document-prose,
+  .cds-user-message-body,
+  .epitaxy-user-list,
+  .epitaxy-prompt-input :is(.ProseMirror, .tiptap, [data-text-editor]:not([data-read-only]))
+):not(
+  pre, pre *, code, code *, kbd, kbd *, samp, samp *,
+  [data-not-prose], [data-not-prose] *,
+  .not-prose, .not-prose *,
+  .cm-editor, .cm-editor *,
+  .epitaxy-codeblock, .epitaxy-codeblock *,
+  [data-streamdown="code-block"], [data-streamdown="code-block"] *,
+  [data-cds="CodeBlock"], [data-cds="CodeBlock"] *,
+  [data-cds="FileDiff"], [data-cds="FileDiff"] *,
+  [role="menu"], [role="menu"] *,
+  nav, nav *, aside, aside *, header, header *, .dframe-sidebar, .dframe-sidebar *
+) {
+  --cds-font-size-prose: calc(0.9375rem * var(--claude-rtl-font-scale, 1));
+  --cds-font-size-body: calc(0.875rem * var(--claude-rtl-font-scale, 1));
+  --_prose-size: calc(0.9375rem * var(--claude-rtl-font-scale, 1));
+  font-size: calc(0.9375rem * var(--claude-rtl-font-scale, 1)) !important;
+}
+
+/* Line Height on Chat + Claude Code prose & bubbles */
+html.claude-rtl-font-ready :is(
+  .standard-markdown,
+  .progressive-markdown,
+  .font-claude-response,
+  #standard-markdown-artifact,
+  #markdown-artifact,
+  [data-testid="user-message"],
+  .font-user-message,
+  [data-cds="Prose"],
+  .prose,
+  .epitaxy-step-words,
+  .epitaxy-document-prose,
+  .cds-user-message-body,
+  .epitaxy-user-list
+):not([data-not-prose], [data-not-prose] *, .not-prose, .not-prose *, nav *, aside *, header *, .dframe-sidebar *) {
+  --cds-leading-prose: var(--claude-rtl-line-height, 1.7);
+  --cds-leading-body: var(--claude-rtl-line-height, 1.7);
+  --_prose-leading: var(--claude-rtl-line-height, 1.7);
+}
+
+html.claude-rtl-font-ready :is(
+  .standard-markdown,
+  .progressive-markdown,
+  .font-claude-response,
+  #standard-markdown-artifact,
+  #markdown-artifact,
+  [data-testid="user-message"],
+  .font-user-message,
+  [data-cds="Prose"],
+  .prose,
+  .epitaxy-step-words,
+  .epitaxy-document-prose,
+  .cds-user-message-body,
+  .epitaxy-user-list,
+  .epitaxy-prompt-input :is(.ProseMirror, .tiptap, [data-text-editor]:not([data-read-only])),
+  .ProseMirror
+) :is(p, li, blockquote, dt, dd, td, th, .cds-row-line):not(
+  pre, pre *, code, code *, kbd, kbd *, samp, samp *,
+  [data-not-prose], [data-not-prose] *,
+  .not-prose, .not-prose *,
+  .cm-editor, .cm-editor *,
+  .epitaxy-codeblock, .epitaxy-codeblock *,
+  [data-streamdown="code-block"], [data-streamdown="code-block"] *,
+  [data-cds="CodeBlock"], [data-cds="CodeBlock"] *,
+  [data-cds="FileDiff"], [data-cds="FileDiff"] *
+) {
+  line-height: var(--claude-rtl-line-height, 1.7) !important;
+}
+
+/* Variable Font + Standard Weight override across Chat AND Claude Code (handles CDS font-variation-settings "wght") */
+html.claude-rtl-font-ready.claude-rtl-custom-weight :is(
+  .standard-markdown,
+  .progressive-markdown,
+  .font-claude-response,
+  #standard-markdown-artifact,
+  #markdown-artifact,
+  [data-testid="user-message"],
+  .font-user-message,
+  [data-cds="Prose"],
+  .prose,
+  .epitaxy-step-words,
+  .epitaxy-document-prose,
+  [data-cds="UserMessage"],
+  .cds-user-message-body,
+  .epitaxy-user-list,
+  .epitaxy-prompt-input :is(.ProseMirror, .tiptap, [data-text-editor]:not([data-read-only])),
+  .ProseMirror
+):not([data-not-prose], [data-not-prose] *, .not-prose, .not-prose *, nav *, aside *, header *, .dframe-sidebar *) {
+  --cds-font-weight-body: var(--claude-rtl-font-weight, 400);
+  --cds-font-weight-regular: var(--claude-rtl-font-weight, 400);
+  --cds-font-axis-wght-body: "wght" var(--claude-rtl-font-weight, 400);
+  --cds-font-axis-wght: "wght" var(--claude-rtl-font-weight, 400);
+}
+
+html.claude-rtl-font-ready.claude-rtl-custom-weight :is(
+  .standard-markdown,
+  .progressive-markdown,
+  .font-claude-response,
+  #standard-markdown-artifact,
+  #markdown-artifact,
+  [data-testid="user-message"],
+  .font-user-message,
+  [data-cds="Prose"],
+  .prose,
+  .epitaxy-step-words,
+  .epitaxy-document-prose,
+  [data-cds="UserMessage"],
+  .cds-user-message-body,
+  .epitaxy-user-list,
+  .epitaxy-prompt-input :is(.ProseMirror, .tiptap, [data-text-editor]:not([data-read-only])),
+  .ProseMirror
+) :is(p, li, blockquote, dt, dd, td, .cds-row-line, [data-claude-rtl-dir], .text-prose-regular, .text-body-regular):not(
+  strong, strong *, b, b *, h1, h1 *, h2, h2 *, h3, h3 *, h4, h4 *, h5, h5 *, h6, h6 *, th, th *,
+  pre, pre *, code, code *, kbd, kbd *, samp, samp *,
+  [data-not-prose], [data-not-prose] *,
+  .not-prose, .not-prose *,
+  .cm-editor, .cm-editor *,
+  .epitaxy-codeblock, .epitaxy-codeblock *,
+  [data-streamdown="code-block"], [data-streamdown="code-block"] *,
+  [data-cds="CodeBlock"], [data-cds="CodeBlock"] *,
+  [data-cds="FileDiff"], [data-cds="FileDiff"] *,
+  button, button *
+) {
+  font-weight: var(--claude-rtl-font-weight, 400) !important;
+  font-variation-settings: "wght" var(--claude-rtl-font-weight, 400) !important;
+  font-synthesis-weight: none;
+}
+
+html.claude-rtl-font-ready.claude-rtl-custom-weight :is(
+  .standard-markdown,
+  .progressive-markdown,
+  .font-claude-response,
+  .prose,
+  [data-cds="Prose"],
+  .epitaxy-step-words,
+  .cds-user-message-body,
+  [data-testid="user-message"]
+) :is(strong, b, th):not(pre *, code *, [data-not-prose] *, .not-prose *, .cm-editor *, .epitaxy-codeblock *) {
+  font-weight: clamp(600, calc(var(--claude-rtl-font-weight, 400) + 150), 900) !important;
+  font-variation-settings: "wght" clamp(600, calc(var(--claude-rtl-font-weight, 400) + 150), 900) !important;
+  font-synthesis-weight: none;
+}
+
+/* Keep code blocks & inline code at crisp independent scale & 1.6 line-height for Persian comments inside code */
+html.claude-rtl-font-ready :is(pre, pre code, .cm-editor, .cm-content, .cm-line, .epitaxy-codeblock pre, [data-streamdown="code-block"] pre, [data-cds="CodeBlock"] pre) {
+  font-size: calc(var(--cds-font-size-code, 0.8125rem) * var(--claude-rtl-code-scale, 1)) !important;
+  line-height: 1.6 !important;
+  font-variation-settings: normal !important;
+}
+
+html.claude-rtl-font-ready :is(pre, .cm-editor, .cm-content, .epitaxy-codeblock pre, [data-streamdown="code-block"] pre, [data-cds="CodeBlock"] pre) {
+  font-weight: 400 !important;
+}
+
+html.claude-rtl-font-ready :is(code, .cds-inline-code, [class^="InlineCode-"], [class*=" InlineCode-"]):not(pre, pre *) {
+  font-weight: 400 !important;
+  font-variation-settings: normal !important;
+}
+
+html.claude-rtl-font-ready.claude-rtl-custom-code-scale :is(code, .cds-inline-code, [class^="InlineCode-"], [class*=" InlineCode-"]):not(pre, pre *) {
+  font-size: calc(0.875em * var(--claude-rtl-code-scale, 1)) !important;
+}
+
+html.claude-rtl-font-ready.claude-rtl-code-ligatures :is(pre code, pre code span, .epitaxy-codeblock pre, [data-streamdown="code-block"] pre, [data-cds="CodeBlock"] pre, .cm-content) {
+  font-variant-ligatures: contextual common-ligatures !important;
+  font-feature-settings: "liga" 1, "calt" 1 !important;
+}
+
+html.claude-rtl-font-ready:not(.claude-rtl-code-ligatures) :is(pre code, pre code span, .epitaxy-codeblock pre, [data-streamdown="code-block"] pre, [data-cds="CodeBlock"] pre, .cm-content) {
+  font-variant-ligatures: none !important;
+  font-feature-settings: "liga" 0, "calt" 0 !important;
+}
+
+/* Explicit per-block BiDi alignment & isolation (must override Claude Code [unicode-bidi:plaintext]) */
+[data-claude-rtl-dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: isolate !important;
+}
+
+[data-claude-rtl-dir="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+}
+
+[data-claude-rtl-multi="1"] {
+  direction: ltr !important;
+  text-align: start !important;
+}
+
+/* Override Claude Code fb() inner <span dir="ltr"> inside RTL-classified multi-line user lines */
+[data-code-line-group][data-claude-rtl-dir="rtl"],
+[data-code-line-group][data-claude-rtl-dir="rtl"] > span[dir="ltr"]:not(code, .cds-inline-code, .math-inline, .katex, [data-claude-rtl-lock="ltr"]) {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: isolate !important;
+}
+
+/* Lock Claude Code message timestamps & action rows strictly LTR ("12 hours ago" never flips) */
+[data-cds="UserMessage"] time,
+[data-cds="AssistantMessage"] time,
+[data-cds="UserMessage"] .tabular-nums:not(.cds-user-message-body *),
+[data-cds="AssistantMessage"] .tabular-nums:not(.prose *, [data-cds="Prose"] *, .epitaxy-step-words *),
+[data-cds="MessageActions"],
+[data-cds="MessageActions"] * {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+
+/* Bug 3 Fix: Safe mixed <br>-separated lines inside <p> OR <li> without breaking React DOM */
+:is(p, li)[data-claude-rtl-mixed-br="1"] {
+  direction: rtl !important;
+  unicode-bidi: plaintext !important;
+  text-align: start !important;
+}
+
+/* Bug 1 Fix: NEVER lock root .ProseMirror to RTL.
+ * Evaluate each <p> independently with smooth start/plaintext fallback so typing never flickers
+ * and all-English paragraphs stay left-aligned.
+ */
+.ProseMirror > p,
+.tiptap > p,
+.epitaxy-prompt-input [data-text-editor] > p {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+:is(.ProseMirror, .tiptap, .epitaxy-prompt-input [data-text-editor]) > :is(p, li, h1, h2, h3, h4, h5, h6, blockquote)[data-claude-rtl-dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: isolate !important;
+}
+
+:is(.ProseMirror, .tiptap, .epitaxy-prompt-input [data-text-editor]) > :is(p, li, h1, h2, h3, h4, h5, h6, blockquote)[data-claude-rtl-dir="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+}
+
+textarea[data-claude-rtl-dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: plaintext;
+}
+
+textarea[data-claude-rtl-dir="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+/* User message bubble: keep root neutral when multi-paragraph/multi-line so English lines align left */
+:is([data-testid="user-message"], .cds-user-message-body)[data-claude-rtl-multi="1"] {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+:is([data-testid="user-message"], .font-user-message, .cds-user-message-body, .epitaxy-user-list):not([data-claude-rtl-multi="1"])[data-claude-rtl-dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: isolate !important;
+}
+
+/* Claude Markdown RTL inset padding & list/blockquote polish */
+:is(.standard-markdown, .progressive-markdown, #standard-markdown-artifact, #markdown-artifact)
+  :is(p, blockquote, h1, h2, h3, h4, h5, h6)[data-claude-rtl-dir="rtl"] {
+  padding-right: var(--msg-text-inset, 0.5rem) !important;
+  padding-left: calc(var(--spacing, 0.25rem) * 8) !important;
+}
+
+/* Bug 3 Fix: Remove asymmetric padding-left on mixed <br> lines so standalone English <p> and English <br> lines flush-align cleanly on the left */
+:is(.standard-markdown, .progressive-markdown, #standard-markdown-artifact, #markdown-artifact)
+  p[data-claude-rtl-mixed-br="1"] {
+  padding-right: var(--msg-text-inset, 0.5rem) !important;
+  padding-left: 0 !important;
+}
+
+:is(.standard-markdown, .progressive-markdown, #standard-markdown-artifact, #markdown-artifact)
+  li[data-claude-rtl-mixed-br="1"] {
+  padding-inline: 0 !important;
+}
+
+:is(.standard-markdown, .progressive-markdown, .prose, [data-cds="Prose"], .cds-user-message-body, #standard-markdown-artifact, #markdown-artifact)
+  :is(ul, ol)[data-claude-rtl-dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  padding-right: 1.5rem !important;
+  padding-left: 0 !important;
+  margin-right: 0.25rem;
+}
+
+:is(.standard-markdown, .progressive-markdown, .prose, [data-cds="Prose"], .cds-user-message-body, #standard-markdown-artifact, #markdown-artifact)
+  li[data-claude-rtl-dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: isolate !important;
+}
+
+:is(.standard-markdown, .progressive-markdown, #standard-markdown-artifact, #markdown-artifact)
+  blockquote[data-claude-rtl-dir="rtl"] {
+  border-left-width: 0 !important;
+  border-right-width: 2px !important;
+  border-right-style: solid;
+  padding-right: 0.85rem !important;
+  padding-left: 0.5rem !important;
+}
+
+/* Bug 4 Fix: Straight column alignment + wide table scroll + zero Expand button overlap */
+[data-tile-host] .epitaxy-table-scroll[data-claude-rtl-table-scroll="rtl"],
+.epitaxy-table-scroll[data-claude-rtl-table-scroll="rtl"],
+.md-table-scroll[data-claude-rtl-table-scroll="rtl"],
+.overflow-x-auto[data-claude-rtl-table-scroll="rtl"],
+.overflow-x-auto:has(> table[data-claude-rtl-dir="rtl"]) {
+  direction: rtl !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  max-width: 100% !important;
+}
+
+table[data-claude-rtl-dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+table[data-claude-rtl-dir="rtl"][data-claude-rtl-wide="1"] {
+  width: max-content !important;
+  min-width: 100% !important;
+  table-layout: auto !important;
+}
+
+table[data-claude-rtl-dir="rtl"] thead,
+table[data-claude-rtl-dir="rtl"] tbody,
+table[data-claude-rtl-dir="rtl"] tfoot,
+table[data-claude-rtl-dir="rtl"] tr {
+  text-align: right !important;
+}
+
+table[data-claude-rtl-dir="rtl"] :is(th, td, caption) {
+  text-align: right !important;
+  padding-inline: 0.85rem !important;
+  vertical-align: top;
+}
+
+[data-tile-host] .epitaxy-table-scroll table[data-claude-rtl-dir="rtl"][data-claude-rtl-wide="1"] th,
+table[data-claude-rtl-dir="rtl"][data-claude-rtl-wide="1"] th {
+  white-space: nowrap !important;
+  min-width: max-content !important;
+}
+
+[data-tile-host] .epitaxy-table-scroll table[data-claude-rtl-dir="rtl"][data-claude-rtl-wide="1"] :is(th, td)[data-claude-rtl-cell-size="compact"],
+table[data-claude-rtl-dir="rtl"][data-claude-rtl-wide="1"] :is(th, td)[data-claude-rtl-cell-size="compact"] {
+  white-space: nowrap !important;
+  min-width: max-content !important;
+}
+
+[data-tile-host] .epitaxy-table-scroll table[data-claude-rtl-dir="rtl"][data-claude-rtl-wide="1"] td[data-claude-rtl-cell-size="wide"],
+table[data-claude-rtl-dir="rtl"][data-claude-rtl-wide="1"] td[data-claude-rtl-cell-size="wide"] {
+  min-width: 13rem !important;
+  max-width: 24rem !important;
+  white-space: normal !important;
+}
+
+[data-tile-host] .epitaxy-table-scroll table[data-claude-rtl-dir="rtl"][data-claude-rtl-wide="1"] td:not([data-claude-rtl-cell-size="compact"]):not([data-claude-rtl-cell-size="wide"]),
+table[data-claude-rtl-dir="rtl"][data-claude-rtl-wide="1"] td:not([data-claude-rtl-cell-size="compact"]):not([data-claude-rtl-cell-size="wide"]) {
+  min-width: 8rem !important;
+}
+
+table[data-claude-rtl-dir="rtl"] :is(th, td)[data-claude-rtl-cell="ltr"] {
+  direction: ltr !important;
+  text-align: right !important;
+  unicode-bidi: isolate !important;
+}
+
+table[data-claude-rtl-dir="rtl"] :is(th, td)[data-claude-rtl-cell="ltr"] > * {
+  text-align: right !important;
+}
+
+table[data-claude-rtl-dir="rtl"] :is(th, td)[data-claude-rtl-cell="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: isolate !important;
+}
+
+/* Reserve top band ABOVE bordered table wrapper when .epitaxy-table-expand has buttons */
+[data-figure]:has(> .epitaxy-table-expand:not(:empty)):has(table[data-claude-rtl-dir="rtl"]),
+[data-claude-rtl-has-expand="1"],
+:has(> .epitaxy-table-expand:not(:empty)):has(table[data-claude-rtl-dir="rtl"]) {
+  padding-top: 2.5rem !important;
+  position: relative;
+}
+
+[data-figure]:has(> .epitaxy-table-expand:not(:empty)):has(table[data-claude-rtl-dir="rtl"]) > .epitaxy-table-expand,
+[data-claude-rtl-has-expand="1"] > .epitaxy-table-expand,
+:has(> .epitaxy-table-expand:not(:empty)):has(table[data-claude-rtl-dir="rtl"]) > .epitaxy-table-expand {
+  top: 0.15rem !important;
+  inset-inline-end: 0.25rem !important;
+  z-index: 4;
+}
+
+/* Bug 6 Fix: AskUserQuestion radio option labels, descriptions & header in Claude Code */
+[data-cds="AskUserQuestion"] [data-claude-rtl-qtext="rtl"],
+[data-testid="ask-user-answers-card"] [data-claude-rtl-qtext="rtl"],
+[data-ask-user-input-banner] [data-claude-rtl-qtext="rtl"] {
+  display: block;
+  width: 100%;
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: isolate;
+}
+
+[data-cds="AskUserQuestion"] [data-claude-rtl-qtext="rtl"] > bdi,
+[data-testid="ask-user-answers-card"] [data-claude-rtl-qtext="rtl"] > bdi {
+  display: block;
+  width: 100%;
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: isolate;
+}
+
+[data-cds="AskUserQuestion"] [data-claude-rtl-qtext="ltr"],
+[data-testid="ask-user-answers-card"] [data-claude-rtl-qtext="ltr"],
+[data-ask-user-input-banner] [data-claude-rtl-qtext="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate;
+}
+
+/* Sidebar Session / Conversation Titles & Top Header Chat Title Smart RTL
+ * Main navigation (New, Search, Plugins, More), folder headers (No folder),
+ * and bottom user profile remain strictly untouched LTR.
+ */
+[data-claude-rtl-sidebar-dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: isolate;
+}
+
+[data-claude-rtl-sidebar-dir="rtl"] > span {
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+[data-claude-rtl-sidebar-dir="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate;
+}
+
+.dframe-sidebar [data-claude-rtl-sidebar-row="rtl"] [data-row-label],
+.df-session-list [data-claude-rtl-sidebar-row="rtl"] [data-row-label] {
+  width: 100%;
+  min-width: 0;
+}
+
+[data-claude-rtl-sidebar-row="rtl"] [data-row-label] > span.min-w-0:not(.df-name-suffix) {
+  flex: 1 1 0%;
+  min-width: 0;
+}
+
+[data-claude-rtl-sidebar-row="rtl"] .dframe-fade-label[data-claude-rtl-sidebar-dir="rtl"],
+[data-claude-rtl-sidebar-row="rtl"] .truncate[data-claude-rtl-sidebar-dir="rtl"] {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* Reverse fade mask to LEFT (tail of Persian title) so the right start stays solid */
+[data-fade][data-claude-rtl-sidebar-dir="rtl"],
+[data-fade][data-claude-rtl-header-dir="rtl"] {
+  --_fade-mask: linear-gradient(to left, #000 calc(100% - min(24px, 50%)), transparent) !important;
+}
+
+[data-fade][data-cds-fade-cut][data-claude-rtl-sidebar-dir="rtl"],
+[data-fade][data-cds-fade-cut][data-claude-rtl-header-dir="rtl"] {
+  -webkit-mask-box-image: var(--_fade-mask) 0 fill / 0 / .5em 0 !important;
+}
+
+[data-fade][data-claude-rtl-sidebar-dir="ltr"],
+[data-fade][data-claude-rtl-header-dir="ltr"] {
+  --_fade-mask: linear-gradient(to right, #000 calc(100% - min(24px, 50%)), transparent) !important;
+}
+
+.df-session-list [data-claude-rtl-sidebar-row="rtl"] .df-meta-line:dir(rtl),
+[data-claude-rtl-sidebar-dir="rtl"].df-meta-line {
+  mask-image: linear-gradient(270deg, #000 calc(100% - 12px), #0000) !important;
+  -webkit-mask-image: linear-gradient(270deg, #000 calc(100% - 12px), #0000) !important;
+}
+
+/* Prevent hover '...' action button and right-edge status dots from overlapping Persian title start */
+[data-row][data-claude-rtl-sidebar-row="rtl"] > [data-row-main-button] {
+  transition: padding-inline-end 120ms ease-out;
+}
+
+[data-row][data-claude-rtl-sidebar-row="rtl"]:not(:has(.df-name-suffix)):is(
+  :hover,
+  :focus-within,
+  :has(:focus-visible),
+  [data-menu-open="true"],
+  [data-context-menu-open="true"],
+  [data-action-at-rest],
+  [data-menu-at-rest],
+  :has(> [data-row-decoration]:not([aria-hidden="true"]))
+) > [data-row-main-button] {
+  padding-inline-end: calc(
+    var(--df-row-ctl-inset, calc((var(--df-row-h, 2rem) - var(--df-row-ctl, 1.5rem)) / 2))
+    + var(--df-row-ctl, 1.5rem)
+    + var(--df-deco-extra, 0px)
+    + 8px
+  ) !important;
+}
+
+[data-row][data-claude-rtl-sidebar-row="rtl"]:not(:has(.df-name-suffix)):has(> [data-buttons-before-menu]):is(
+  :hover,
+  :focus-within,
+  :has(:focus-visible),
+  [data-menu-open="true"],
+  [data-context-menu-open="true"],
+  [data-action-at-rest],
+  [data-menu-at-rest]
+) > [data-row-main-button] {
+  padding-inline-end: calc(
+    var(--df-row-ctl-inset, calc((var(--df-row-h, 2rem) - var(--df-row-ctl, 1.5rem)) / 2))
+    + var(--df-row-ctl, 1.5rem)
+    + var(--df-buttons-width, calc(var(--df-row-ctl, 1.5rem) + 2px))
+    + 8px
+  ) !important;
+}
+
+/* Fallback for claude.ai web-style sidebar links without [data-row-main-button] */
+.group:has(> a[data-claude-rtl-sidebar-row="rtl"]:not([data-row-main-button])):is(:hover, :focus-within, [data-menu-open="true"]) > a[data-claude-rtl-sidebar-row="rtl"] {
+  padding-inline-end: 2.25rem !important;
+}
+
+/* Top header chat title bar */
+[data-claude-rtl-header-dir="rtl"] {
+  direction: rtl !important;
+  unicode-bidi: isolate;
+}
+
+[data-claude-rtl-header-dir="rtl"] > span {
+  direction: rtl !important;
+}
+
+[data-claude-rtl-header-dir="rtl"]:is(h1, h2, .truncate, .dframe-fade-label, [data-pane-title], [data-testid="channel-created-thread-title"]) {
+  text-align: right !important;
+}
+
+[data-claude-rtl-header-dir="ltr"] {
+  direction: ltr !important;
+  unicode-bidi: isolate;
+}
+
+/* STRICT LTR LOCK: Code blocks, Inline Code, Terminal, Editors, URLs, File Paths, KaTeX */
+pre,
+code,
+kbd,
+samp,
+[data-not-prose],
+.cm-editor,
+.cm-content,
+.cm-line,
+[data-streamdown="code-block"],
+[data-language],
+[class^="InlineCode-"],
+[class*=" InlineCode-"],
+[data-claude-rtl-lock="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: isolate !important;
+}
+
+pre,
+code,
+kbd,
+samp,
+pre code,
+pre span,
+code span,
+.cds-inline-code,
+.cm-editor,
+.cm-content,
+.cm-line,
+.epitaxy-codeblock pre,
+[data-streamdown="code-block"] pre,
+[data-cds="CodeBlock"] pre,
+[class^="InlineCode-"],
+[class*=" InlineCode-"] {
+  font-family: var(--claude-rtl-code-font-stack, "JetBrains Mono", "ClaudeRTL-CodeFa", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace) !important;
+}
+
+/* Bug 5 Fix: Visual breathing room & strict isolation for inline code inside RTL text */
+[data-claude-rtl-dir="rtl"] :is(code, .cds-inline-code, [class^="InlineCode-"], [class*=" InlineCode-"]):not(pre, pre *) {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+  margin-inline: 0.12em;
+}
+
+/* Bug 5 Fix: KaTeX & Math blocks (outer wrapper + inner KaTeX strictly isolated LTR) */
+.katex,
+.katex-inline,
+.katex-display,
+span.math,
+.math,
+.math-inline,
+.math-display,
+.math-pending,
+[role="math"] {
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}
+
+.katex,
+.katex-inline,
+.math-inline {
+  display: inline-block;
+  margin-inline: 0.14em;
+}
+
+.math-inline > .katex {
+  margin-inline: 0;
+}
+
+.katex-display,
+.math-display,
+.math.math-display {
+  text-align: center;
+}
+
+/* Preserve native Chromium spell-check underlines */
+::spelling-error,
+::grammar-error {
+  color: inherit !important;
+  background-color: transparent !important;
+  text-decoration: underline wavy !important;
+  text-decoration-color: rgb(255, 0, 0) !important;
+  text-decoration-thickness: 1px !important;
+}
